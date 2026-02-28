@@ -62,6 +62,8 @@ If you want to enable stripe payment gateway, set stripe publishable key in `BC_
 
 `BC_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
+For `BC_GOOGLE_WEB_CLIENT_ID`, check the following [doc](https://github.com/aelassas/bookcars/wiki/Social-Login-Setup#mobile-app).
+
 Install the demo database by following these [instructions](https://github.com/aelassas/bookcars/wiki/Demo-Database).
 
 <!--

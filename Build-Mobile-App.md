@@ -1,38 +1,57 @@
-# Prerequisites
 
-To build BookCars mobile app, you need to have the following tools installed on your machine:
+## Prerequisites
 
-* [Node.js LTS release](https://nodejs.org/en/)
-* [Git](https://git-scm.com/)
-* [eas-cli](https://expo.dev/eas)
+To build the BookCars mobile application, ensure the following tools are installed on your system:
 
-Install eas-cli with the following command:
-```
+* **Node.js LTS release**
+* **Git**
+* **eas-cli**: Install this globally using the following command:
+```bash
 npm i -g eas-cli
+
 ```
 
-# Configuration
 
-* You need to download the [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't build. Don't forget to set Firebase Server key in [expo.dev](https://expo.dev) > Credentials >  Service Credentials > Google Cloud Messaging Token as stated in the documentation.
 
-* If you don't have an Expo [account](https://expo.dev), you'll need to create one to build BookCars mobile app.
 
-* Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *BookCars* as project name and click on *Create*.
+## Configuration
 
-* Go to *BookCars* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**. Change **owner** field as well (use your expo.dev login).
+### Expo and Firebase Setup
 
-* Go to *./mobile* folder and run the following command to login to expo:
-```
+1. **Google Services**: Download the `google-services.json` file from your Firebase project and place it in the `./mobile` root directory. This file is mandatory for the build process.
+2. **Firebase Credentials**: In the [Expo dashboard](https://expo.dev), navigate to **Credentials > Service Credentials > Google Cloud Messaging Token** and set your Firebase Server key.
+3. **Expo Account**: If you do not have an account, create one at [expo.dev](https://expo.dev).
+4. **Project Creation**:
+* On the Expo dashboard, click **Projects**, then **Create a Project**.
+* Name the project **BookCars**.
+
+
+5. **Project Identification**:
+* Copy the **Project ID** from the Expo dashboard.
+* Open `./mobile/app.json` and paste the ID into `extra.eas.projectId`.
+* Update the `owner` field with your Expo username.
+
+
+6. **Expo Login**: Authenticate your CLI by running:
+```bash
 npx expo login
+
 ```
 
-* Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env BC_EXPO_ACCESS_TOKEN setting:
-```
-BC_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+
+7. **Access Token**: Generate an Expo Access Token under **Account Settings > Access Tokens**. Add this to your `api/.env` file:
+```text
+BC_EXPO_ACCESS_TOKEN=YOUR_EXPO_ACCESS_TOKEN
+
 ```
 
-* Create `mobile/.env` file with the following content:
-```
+
+
+### Environment Variables
+
+Create a file named `.env` in the `./mobile` directory with the following content. Replace placeholder values with your specific configuration:
+
+```text
 BC_API_HOST=https://bookcars.ma:4002
 BC_DEFAULT_LANGUAGE=en
 BC_PAGE_SIZE=20
@@ -56,128 +75,74 @@ BC_DEPOSIT_FILTER_VALUE_2=500
 BC_DEPOSIT_FILTER_VALUE_3=750
 BC_WEBSITE_NAME=BookCars
 BC_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
+
 ```
 
-Set the following options:
-```
-BC_API_HOST=https://bookcars.ma:4002
-BC_CDN_USERS=https://bookcars.ma/cdn/bookcars/users
-BC_CDN_CARS=https://bookcars.ma/cdn/bookcars/cars
-BC_CDN_LICENSES=http://bookcars.ma/cdn/bookcars/licenses
-BC_CDN_TEMP_LICENSES=http://bookcars.ma/cdn/bookcars/temp/licenses
-BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
-BC_STRIPE_COUNTRY_CODE=US
-BC_STRIPE_CURRENCY_CODE=USD
-BC_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
-```
+| Variable | Description |
+| --- | --- |
+| `BC_API_HOST` | Replace with your server IP or FQDN. |
+| `BC_STRIPE_PUBLISHABLE_KEY` | Your Stripe API key. Use Test Mode for development. |
+| `BC_STRIPE_MERCHANT_IDENTIFIER` | The merchant ID registered with Apple for Apple Pay. |
+| `BC_STRIPE_COUNTRY_CODE` | Two-letter ISO 3166 code (e.g., US). Required for Stripe. |
+| `BC_BASE_CURRENCY` | Three-letter ISO 4217 code (e.g., USD). Required for Stripe. |
+| `BC_GOOGLE_WEB_CLIENT_ID` | Follow the [Social Login Setup](https://github.com/aelassas/bookcars/wiki/Social-Login-Setup#mobile-app) guide to obtain this. |
 
-Replace `https://bookcars.ma` with an IP, hostname or FQDN.
 
-If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+## Production Build Requirements
 
-`BC_STRIPE_MERCHANT_IDENTIFIER` is the merchant identifier you registered with Apple for use with Apple Pay.
+For production environments, the following changes are required:
 
-`BC_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
+1. **Security**: Use HTTPS for the BookCars API.
+2. **Plugin Configuration**: Open `./mobile/app.json` and remove the line `"./plugins/usesCleartextTraffic"` from the `plugins` section to disable cleartext traffic.
 
-`BC_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
-# Production Build
+## Build Instructions
 
-If you want to use BookCars mobile app on production, you should use HTTPS in BookCars API and disable `usesCleartextTraffic` expo plugin in `./mobile/app.json` by removing the line `"./plugins/usesCleartextTraffic"` in `plugins` section.
+### Initialization
 
-# Instructions
-
-* Clone the source down to your machine:
-```
+1. Clone the repository:
+```bash
 git clone https://github.com/aelassas/bookcars.git
+
 ```
 
-* Go to mobile folder:
-```
+
+2. Navigate to the mobile directory and install dependencies:
+```bash
 cd ./mobile
-```
-
-* Run the following command
-```
 npm install
 ```
 
-## Android
 
-### EAS Build
-To build BookCars Android app with EAS Build hosted service, run the following command:
-```
+
+### Android Builds
+
+* **EAS Build (Hosted)**: To build using the Expo Application Services hosted cloud, run:
+```bash
 npm run build:android
 ```
 
-### Local Build
 
-macOS or Linux are required for local build. For Windows, you should use EAS Build.
-
-You need to install Android Studio, openjdk-17, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
-```
+* **Local Build**: Requires macOS or Linux. Ensure Android Studio and openjdk-17 are installed. Set your `ANDROID_HOME` and `JAVA_HOME` environment variables, then run:
+```bash
 npm run build:android:local
 ```
-On macOS, if you face some issues regrading local build, try to set `ANDROID_HOME` and `JAVA_HOME` environment variables in ./mobile/eas.json as follow:
 
-```js
-{
-  "cli": {
-    "version": ">= 0.53.0"
-  },
-  "build": {
-    "development": {
-      "developmentClient": true,
-      "distribution": "internal",
-      "android": {
-        "image": "latest",
-        "gradleCommand": ":app:assembleDebug"
-      },
-      "ios": {
-        "image": "latest",
-        "buildConfiguration": "Debug"
-      }
-    },
-    "preview": {
-      "distribution": "internal"
-    },
-    "production": {
-      "env": {
-        "ANDROID_HOME": "/path/to/android/sdk",
-        "JAVA_HOME": "/path/to/java/home"
-      },
-      "android": {
-        "image": "latest",
-        "buildType": "apk"
-      },
-      "ios": {
-        "image": "latest"
-      }
-    }
-  },
-  "submit": {
-    "production": {}
-  }
-}
-```
 
-## iOS
 
-You need a paid Apple Developer account to build the iOS app for both EAS builds and local builds.
+### iOS Builds
 
-### EAS Build
+A **paid Apple Developer account** is required for all iOS build methods.
 
-To build BookCars iOS app, run the following command:
-```
+* **EAS Build (Hosted)**: To build using the EAS hosted service, run:
+```bash
 npm run build:ios
+
 ```
 
-### Local Build
 
-You need to install fastlane and CocoaPods on macOS.
-
-To build BookCars iOS app locally, run the following command:
-```
+* **Local Build**: Requires macOS with fastlane and CocoaPods installed. Run:
+```bash
 npm run build:ios:local
+
 ```

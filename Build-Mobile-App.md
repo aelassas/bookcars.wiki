@@ -35,14 +35,12 @@ npm i -g eas-cli
 6. **Expo Login**: Authenticate your CLI by running:
 ```bash
 npx expo login
-
 ```
 
 
 7. **Access Token**: Generate an Expo Access Token under **Account Settings > Access Tokens**. Add this to your `api/.env` file:
 ```text
 BC_EXPO_ACCESS_TOKEN=YOUR_EXPO_ACCESS_TOKEN
-
 ```
 
 
@@ -75,7 +73,6 @@ BC_DEPOSIT_FILTER_VALUE_2=500
 BC_DEPOSIT_FILTER_VALUE_3=750
 BC_WEBSITE_NAME=BookCars
 BC_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
-
 ```
 
 | Variable | Description |
@@ -103,7 +100,6 @@ For production environments, the following changes are required:
 1. Clone the repository:
 ```bash
 git clone https://github.com/aelassas/bookcars.git
-
 ```
 
 
@@ -137,12 +133,10 @@ A **paid Apple Developer account** is required for all iOS build methods.
 * **EAS Build (Hosted)**: To build using the EAS hosted service, run:
 ```bash
 npm run build:ios
-
 ```
 
 
 * **Local Build**: Requires macOS with fastlane and CocoaPods installed. Run:
 ```bash
 npm run build:ios:local
-
 ```

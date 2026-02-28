@@ -35,11 +35,27 @@ To enable Google Sign-In:
 2. Create a new **OAuth 2.0 Client ID** under **APIs & Services > Credentials**.
 3. Choose **Web Application** as the application type.
 4. Add your **authorized JavaScript origins** and **redirect URIs** (e.g., `https://yourdomain.com`).
-5. Copy the **Client ID** and set it in your `frontend/.env` file:
+5. Copy the **Client ID** and set it in your `backend/.env` file:
+   ```env
+   BC_GOOGLE_CLIENT_ID=your-google-client-id
+   ```
+6. Copy the **Client ID** and set it in your `frontend/.env` file:
    ```env
    VITE_BC_GG_APP_ID=your-google-client-id
    ```
-6. Make sure the OAuth consent screen is properly configured and published for external use.
+7. Make sure the OAuth consent screen is properly configured and published for external use.
+
+For the mobile app, configure Google Authentication as follows:
+
+* Create a new project in the [Firebase Console](https://console.firebase.google.com/) and open **Project Settings** (gear icon in the left sidebar).
+* Add an **Android application**, then enable Google authentication under **Build > Authentication > Sign-in method > Google**.
+* Download the `google-services.json` file and copy it into `./mobile`.
+* Add your SHA-1 fingerprint (required for Google Sign-In). You can generate it locally with: `cd ./mobile/android && ./gradlew signingReport` (use the SHA-1 under the `debug` variant). For production builds, configure and retrieve the correct SHA-1 using **EAS credentials** (`eas credentials` > choose Android > Production > Keystore).
+* Go to the [Google Cloud Console – Credentials](https://console.cloud.google.com/apis/credentials), select your project, open **OAuth 2.0 Client IDs**, and copy the **Web application** client ID (create one if it does not exist).
+* Set the Web Client ID in `./mobile/.env` as follows:
+   ```env
+  BC_GOOGLE_WEB_CLIENT_ID=your-google-web-client-id
+   ```
 
 #### 2. Apple Authentication
 
@@ -52,12 +68,16 @@ To enable Apple Sign-In:
    - Add a return URL (e.g., `https://yourdomain.com/apple/callback`).
 4. Generate a **key** for the service:
    - Save your **Client ID**, **Team ID**, **Key ID**, and **Private Key (.p8 file)**.
-5. Set the Apple Service ID in your `frontend/.env` file:
+5. Set the Apple Service ID in your `backend/.env` file:
+   ```env
+   BC_APPLE_CLIENT_ID=your-apple-service-id
+   ```
+6. Set the Apple Service ID in your `frontend/.env` file:
    ```env
    VITE_BC_APPLE_ID=your-apple-service-id
    ```
-6. You may need to configure backend Apple token verification using the private key.
-7. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
+7. You may need to configure backend Apple token verification using the private key.
+8. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
 ```tsx
 const SocialLogin = ({
   facebook,
@@ -82,12 +102,17 @@ To enable Facebook Login:
    - Your **redirect URI** (e.g., `https://yourdomain.com/facebook/callback`)
    - Your **valid OAuth redirect URIs**
    - Your **app domain**
-5. Copy the **App ID** and set it in your `frontend/.env` file:
+5. Copy the **App ID** and **App Secret** then set them in your `backend/.env` file:
+   ```env
+   BC_FACEBOOK_APP_ID=your-facebook-app-id
+   BC_FACEBOOK_APP_SECRET=your-facebook-app-secret
+   ```
+6. Copy the **App ID** and set it in your `frontend/.env` file:
    ```env
    VITE_BC_FB_APP_ID=your-facebook-app-id
    ```
-6. Set the app to **Live Mode** to allow login from external users (non-admin/test users).
-7. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
+7. Set the app to **Live Mode** to allow login from external users (non-admin/test users).
+8. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
 ```tsx
 const SocialLogin = ({
   facebook = true,

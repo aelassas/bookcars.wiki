@@ -29,6 +29,8 @@ BC_FRONTEND_HOST=https://domain.com/
 
 #### 1. Google Authentication
 
+##### Frontend
+
 To enable Google Sign-In:
 
 1. Go to the [Google Cloud Console](https://console.cloud.google.com/apis/credentials).
@@ -44,6 +46,8 @@ To enable Google Sign-In:
    VITE_BC_GG_APP_ID=your-google-client-id
    ```
 7. Make sure the OAuth consent screen is properly configured and published for external use.
+
+##### Mobile App
 
 For the mobile app, configure Google Authentication as follows:
 

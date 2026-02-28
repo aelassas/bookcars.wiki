@@ -56,6 +56,11 @@ For the mobile app, configure Google Authentication as follows:
    ```env
    BC_GOOGLE_WEB_CLIENT_ID=your-google-web-client-id
    ```
+1. Set the Web Client ID `backend/.env` as follows:
+   ```env
+   BC_GOOGLE_MOBILE_CLIENT_ID=your-google-client-id
+   ```
+1. Restart the backend server
 
 #### 2. Apple Authentication
 

@@ -54,7 +54,7 @@ For the mobile app, configure Google Authentication as follows:
 1. Go to the [Google Cloud Console – Credentials](https://console.cloud.google.com/apis/credentials), select your project, open **OAuth 2.0 Client IDs**, and copy the **Web application*1. client ID (create one if it does not exist).
 1. Set the Web Client ID in `./mobile/.env` as follows:
    ```env
-  BC_GOOGLE_WEB_CLIENT_ID=your-google-web-client-id
+   BC_GOOGLE_WEB_CLIENT_ID=your-google-web-client-id
    ```
 
 #### 2. Apple Authentication

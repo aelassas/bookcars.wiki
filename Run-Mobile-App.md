@@ -1,32 +1,55 @@
+
 ## Prerequisites
 
-* **Expo Account**: Create an account at [expo.dev](https://expo.dev) if you do not already have one.
-* **Expo Login**: Navigate to the `./mobile` directory and run the following command to log in:
+To build the BookCars mobile application, ensure the following tools are installed on your system:
+
+* **Node.js LTS release**
+* **Git**
+* **eas-cli**: Install this globally using the following command:
 ```bash
-npx expo login
+npm i -g eas-cli
 
 ```
-
-
-* **Project Creation**:
-1. Log in to the [Expo dashboard](https://expo.dev).
-2. Select **Projects** and click **Create a Project**.
-3. Name the project **BookCars** and click **Create**.
-
-
-* **Project ID Configuration**:
-1. Copy the **Project ID** from your new BookCars project on the Expo dashboard.
-2. Open `./mobile/app.json`.
-3. Paste the ID into the `extra.eas.projectId` field.
 
 
 
 
 ## Configuration
 
-To configure the mobile application, create a `.env` file in the `./mobile` directory. Use the following template and replace the placeholder values with your specific configuration.
+### Expo and Firebase Setup
 
-### Environment Variables Template
+1. **Google Services**: Download the `google-services.json` file from your Firebase project and place it in the `./mobile` root directory. This file is mandatory for the build process.
+2. **Firebase Credentials**: In the [Expo dashboard](https://expo.dev), navigate to **Credentials > Service Credentials > Google Cloud Messaging Token** and set your Firebase Server key.
+3. **Expo Account**: If you do not have an account, create one at [expo.dev](https://expo.dev).
+4. **Project Creation**:
+* On the Expo dashboard, click **Projects**, then **Create a Project**.
+* Name the project **BookCars**.
+
+
+5. **Project Identification**:
+* Copy the **Project ID** from the Expo dashboard.
+* Open `./mobile/app.json` and paste the ID into `extra.eas.projectId`.
+* Update the `owner` field with your Expo username.
+
+
+6. **Expo Login**: Authenticate your CLI by running:
+```bash
+npx expo login
+
+```
+
+
+7. **Access Token**: Generate an Expo Access Token under **Account Settings > Access Tokens**. Add this to your `api/.env` file:
+```text
+BC_EXPO_ACCESS_TOKEN=YOUR_EXPO_ACCESS_TOKEN
+
+```
+
+
+
+### Environment Variables
+
+Create a file named `.env` in the `./mobile` directory with the following content. Replace placeholder values with your specific configuration:
 
 ```text
 BC_API_HOST=https://bookcars.ma:4002
@@ -55,11 +78,9 @@ BC_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 
 ```
 
-### Key Descriptions
-
 | Variable | Description |
 | --- | --- |
-| `BC_API_HOST` | Replace with your server IP, hostname, or FQDN. |
+| `BC_API_HOST` | Replace with your server IP or FQDN. |
 | `BC_STRIPE_PUBLISHABLE_KEY` | Your Stripe API key. Use Test Mode for development. |
 | `BC_STRIPE_MERCHANT_IDENTIFIER` | The merchant ID registered with Apple for Apple Pay. |
 | `BC_STRIPE_COUNTRY_CODE` | Two-letter ISO 3166 code (e.g., US). Required for Stripe. |
@@ -67,60 +88,61 @@ BC_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 | `BC_GOOGLE_WEB_CLIENT_ID` | Follow the [Social Login Setup](https://github.com/aelassas/bookcars/wiki/Social-Login-Setup#mobile-app) guide to obtain this. |
 
 
-## Setup and Installation
+## Production Build Requirements
 
-1. **Demo Database**: Install the demo database by following the [official instructions](https://github.com/aelassas/bookcars/wiki/Demo-Database).
-2. **Backend Configuration**: Configure the `./backend` directory according to the [Run from Code](https://github.com/aelassas/bookcars/wiki/Run-from-Code) documentation.
-3. **Start Backend**:
+For production environments, the following changes are required:
+
+1. **Security**: Use HTTPS for the BookCars API.
+2. **Plugin Configuration**: Open `./mobile/app.json` and remove the line `"./plugins/usesCleartextTraffic"` from the `plugins` section to disable cleartext traffic.
+
+
+## Build Instructions
+
+### Initialization
+
+1. Clone the repository:
 ```bash
-cd ./backend
-npm run dev
+git clone https://github.com/aelassas/bookcars.git
 
 ```
 
 
-
-
-## Running the Mobile App
-
-> [!IMPORTANT]
-> The mobile application cannot run using the standard Expo Go client because it relies on native modules (including Google Sign-In). You must use a custom development build or a native build via Android Studio or Xcode.
-
-### Android
-
-To run on an Android emulator or physical device:
-
+2. Navigate to the mobile directory and install dependencies:
 ```bash
 cd ./mobile
 npm install
-npm run android
-
 ```
 
-### iOS
 
-To run on an iOS simulator or physical device:
 
+### Android Builds
+
+* **EAS Build (Hosted)**: To build using the Expo Application Services hosted cloud, run:
 ```bash
-cd ./mobile
-npm install
-npm run ios
+npm run build:android
+```
+
+
+* **Local Build**: Requires macOS or Linux. Ensure Android Studio and openjdk-17 are installed. Set your `ANDROID_HOME` and `JAVA_HOME` environment variables, then run:
+```bash
+npm run build:android:local
+```
+
+
+
+### iOS Builds
+
+A **paid Apple Developer account** is required for all iOS build methods.
+
+* **EAS Build (Hosted)**: To build using the EAS hosted service, run:
+```bash
+npm run build:ios
 
 ```
 
 
-## Push Notifications
+* **Local Build**: Requires macOS with fastlane and CocoaPods installed. Run:
+```bash
+npm run build:ios:local
 
-To enable push notifications for BookCars, follow these steps:
-
-1. Download the `google-services.json` file from your Firebase project.
-2. Place the file in the `./mobile` root directory.
-3. Ensure the path is correctly set in `./mobile/app.json` under the `googleServicesFile` key.
-4. Generate a new private key in the [Firebase Console](https://console.firebase.google.com/).
-5. Upload the JSON key to your [Expo dashboard](https://expo.dev/).
-
-
-## Running iOS on macOS
-
-For specific steps regarding macOS environments and local scripts, refer to the [ios.sh](https://github.com/aelassas/bookcars/blob/main/mobile/ios.sh) file in the repository.
-
+```

@@ -37,8 +37,7 @@ BC_DEPOSIT_FILTER_VALUE_1=250
 BC_DEPOSIT_FILTER_VALUE_2=500
 BC_DEPOSIT_FILTER_VALUE_3=750
 BC_WEBSITE_NAME=BookCars
-BC_MIN_PICK_UP_HOURS=1 # Minimum required time in hours before pick-up. Default is 1 hour.
-BC_MIN_RENTAL_HOURS=1 # Minimum rental duration in hours between pick up and drop off. Default is 1 hour.
+BC_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 ```
 
 Set the following options:
@@ -50,6 +49,7 @@ BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 BC_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 BC_STRIPE_COUNTRY_CODE=US
 BC_BASE_CURRENCY=USD
+BC_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 ```
 
 Replace `https://bookcars.ma` with an IP, hostname or FQDN.
@@ -94,6 +94,7 @@ cd ./backend
 npm run dev
 ```
 
+<!--
 Run the mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from `./mobile` folder:
 ```
 cd ./mobile
@@ -102,6 +103,36 @@ npm start
 ```
 
 Open Expo app on your device and scan the QR code to run BookCars mobile app.
+-->
+
+### Android
+
+```bash
+cd ./mobile
+npm install
+npm run android
+```
+
+### iOS
+
+```bash
+cd ./mobile
+npm install
+npm run ios
+```
+
+## Important
+
+The mobile app **cannot run using Expo Go** because it depends on native libraries (e.g., Google Sign-In and other native modules) that are not included in the standard Expo Go client.
+
+You must run the app using a:
+
+* Custom development build (Expo Dev Client), or
+* Native build via Android Studio (Android) or Xcode (iOS)
+
+In short:
+Do **not** use Expo Go. Use `npm run android` or `npm run ios` instead.
+
 
 # Push Notifications
 

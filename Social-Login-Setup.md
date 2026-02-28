@@ -126,6 +126,34 @@ const SocialLogin = ({
   onBlackListed }: SocialLoginProps) => {
 ```
 
+For the mobile app, configure Facebook authentication by opening `./mobile/app.json` and setting the following for `react-native-fbsdk-next`:
+
+* `appID` – your Facebook App ID
+* `clientToken` – your Facebook client token
+* `displayName` – the app name (e.g., `"BookCars"`)
+* `scheme` – the custom URL scheme for Facebook login
+* `advertiserIDCollectionEnabled` – set to `false`
+* `autoLogAppEventsEnabled` – set to `false`
+* `isAutoInitEnabled` – set to `true`
+
+Example configuration:
+
+```json
+[
+  "react-native-fbsdk-next",
+  {
+    "appID": "FACEBOOK_APP_ID",
+    "clientToken": "FACEBOOK_CLIENT_TOKEN",
+    "displayName": "BookCars",
+    "scheme": "FACEBOOK_SCHEME",
+    "advertiserIDCollectionEnabled": false,
+    "autoLogAppEventsEnabled": false,
+    "isAutoInitEnabled": true
+  }
+]
+```
+
+
 #### Notes
 
 - Restart the development server after updating any `.env` values.

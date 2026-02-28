@@ -358,7 +358,10 @@ If you want to enable stripe payment gateway, set stripe publishable key in `BC_
 
 ```bash
 npm install
-npm start
+# Run the Android app:
+npm run android
+# Run the iOS app
+npm run ios
 ```
 
 You need to download the [google-services.json](https://docs.expo.dev/push-notifications/using-fcm/) file and place it in ./mobile root directory for push notifications.

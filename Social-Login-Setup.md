@@ -51,7 +51,7 @@ To enable Google Sign-In:
 
 For the mobile app, configure Google Authentication as follows:
 
-1. Create a new project in the [Firebase Console](https://console.firebase.google.com/) and open **Project Settings*1. (gear icon in the left sidebar).
+1. Create a new project in the [Firebase Console](https://console.firebase.google.com/) and open **Project Settings**. (gear icon in the left sidebar).
 1. Add an **Android application**, then enable Google authentication under **Build > Authentication > Sign-in method > Google**.
 1. Download the `google-services.json` file and copy it into `./mobile`.
 1. Add your SHA-1 fingerprint (required for Google Sign-In). You can generate it locally with: `cd ./mobile/android && ./gradlew signingReport` (use the SHA-1 under the `debug` variant). For production builds, configure and retrieve the correct SHA-1 using **EAS credentials*1. (`eas credentials` > choose Android > Production > Keystore).

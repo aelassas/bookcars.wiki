@@ -1,6 +1,18 @@
 ### Social Login Setup (Google, Apple, Facebook)
 
-BookCars supports social login integration through **Google**, **Apple**, and **Facebook**. To enable these authentication providers, you need to create developer credentials for each provider and configure your `frontend/.env` file accordingly.
+BookCars supports social login integration through **Google**, **Apple**, and **Facebook**. To enable these authentication providers, you need to create developer credentials for each provider and configure your `frontend/.env`, `backend/.env` and `mobile/.env` files accordingly.
+
+#### Table of Contents
+* [Prerequisites](#prerequisites)
+* [1. Google Authentication](#1-google-authentication)
+  * [Frontend](#frontend)
+  * [Mobile App](#mobile-app)
+* [2. Apple Authentication](#2-apple-authentication)
+* [3. Facebook Authentication](#3-facebook-authentication)
+  * [Frontend](#frontend-1)
+  * [Mobile App](#mobile-app-1)
+* [Notes](#notes)
+
 
 #### Prerequisites
 
@@ -103,6 +115,8 @@ const SocialLogin = ({
 
 #### 3. Facebook Authentication
 
+##### Frontend
+
 To enable Facebook Login:
 
 1. Go to the [Facebook Developers Console](https://developers.facebook.com/apps/).
@@ -135,6 +149,8 @@ const SocialLogin = ({
   onSignInError,
   onBlackListed }: SocialLoginProps) => {
 ```
+
+##### Mobile App
 
 For the mobile app, configure Facebook authentication by opening `./mobile/app.json` and setting the following for `react-native-fbsdk-next`:
 

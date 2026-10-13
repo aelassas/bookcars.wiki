@@ -86,3 +86,4 @@ From the admin panel, admins can create and manage suppliers, cars, locations, u
 
 When new suppliers are created, they will receive an email prompting them to create an account in order to access the admin panel and manage their car fleet and bookings.
 -->
+

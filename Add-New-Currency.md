@@ -20,4 +20,4 @@ That's it! Once added the new currencies will show up in the header menu of the 
 
 ## Base Currency
 
-From the admin panel, the base currency is used to store all prices. By default, it is USD but you can change it from `VITE_BC_CURRENCY` setting in *admin/.env*, `VITE_BC_BASE_CURRENCY` in *frontend/.env* and `BC_BASE_CURRENCY` in *mobile/.env*.
+From the admin panel, the base currency is used to store all prices. By default, it is `USD ` but you can change it from `BC_BASE_CURRENCY` setting in *backend/.env*, `VITE_BC_CURRENCY` setting in *admin/.env*, `VITE_BC_BASE_CURRENCY` in *frontend/.env* and `BC_BASE_CURRENCY` in *mobile/.env*.

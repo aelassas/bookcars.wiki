@@ -13,7 +13,10 @@ BookCars comes with built-in support for the following languages:
 | French   | `fr` | Français |
 | Spanish  | `es` | Español  |
 | German   | `de` | Deutsch  |
-| Portuguese (european) | `pt` | Português |
+| Portuguese (European) | `pt` | Português |
+| Italian  | `it` | Italiano |
+| Chinese (Simplified) | `zh` | 中文 |
+| Japanese | `ja` | 日本語 |
 
 English is the default language (`DEFAULT_LANGUAGE`, configurable with `VITE_BC_DEFAULT_LANGUAGE` in the Admin Panel and Frontend, and `BC_DEFAULT_LANGUAGE` in the Backend and Mobile App). The Mobile App uses the device language when it is supported, otherwise the default language.
 
